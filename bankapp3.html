@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bank App 3</title>
+    </head>
+    <body>
+<!-- Example HTML structure -->
+<h1>Income/Expense Tracker</h1>
+<form id="transactionForm">
+    <input type="text" id="description" placeholder="Description" required>
+    <input type="number" id="amount" placeholder="Amount" required>
+    <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+    </select>
+    <button type="submit">Add Transaction</button>
+</form>
+<div id="balance">Current Balance: $0.00</div>
+<ul id="transactionList"></ul>
+    <script>// Example JavaScript logic (simplified)
+const transactionForm = document.getElementById('transactionForm');
+const transactionList = document.getElementById('transactionList');
+const balanceEl = document.getElementById('balance');
+let balance = 0;
+
+transactionForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const description = document.getElementById('description').value;
+    const amount = parseFloat(document.getElementById('amount').value);
+    const type = document.getElementById('type').value;
+
+    if (type === 'income') {
+        balance += amount;
+    } else {
+        balance -= amount;
+    }
+
+    // Update the UI (balance and list)
+    balanceEl.textContent = `Current Balance: $${balance.toFixed(2)}`;
+    const li = document.createElement('li');
+    li.textContent = `${type.toUpperCase()}: ${description} - $${amount.toFixed(2)}`;
+    transactionList.appendChild(li);
+
+    // Save to localStorage (basic persistence)
+    // You would need more complex logic to manage an array of transactions
+});
+</script>
+    </body>
+</html>
